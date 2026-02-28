@@ -55,13 +55,15 @@ export class DataverseNotesOperations {
     fileContent: string,
     parentId: string,
     parentEntityName: string,
-    mimeType: string
+    mimeType: string,
+    parentEntitySetName?: string
   ): Promise<string> {
+    const entitySetName = parentEntitySetName || `${parentEntityName}s`;
     const target = {
       filename: file.name,
       mimetype: mimeType,
       subject: file.name,
-      [`objectid_${parentEntityName}@odata.bind`]: `/${parentEntityName}s(${parentId})`,
+      [`objectid_${parentEntityName}@odata.bind`]: `/${entitySetName}(${parentId})`,
       isdocument: true,
       documentbody: fileContent,
     };
