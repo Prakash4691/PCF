@@ -650,12 +650,14 @@ export class MultipleFileUploader
           // Progress before upload
           this.updateFileProgress(originalIndex, 75, "uploading");
 
+          const parentEntitySetName = this.context.parameters.parentEntitySetName?.raw || undefined;
           const notesId = await this.dataverseService.createNoteWithAttachment(
             file,
             fileContent,
             recordId,
             parentEntityName,
-            mimeType
+            mimeType,
+            parentEntitySetName
           );
 
           // Complete this file
